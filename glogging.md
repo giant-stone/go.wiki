@@ -15,8 +15,8 @@ import (
 )
 
 func main() {
-	glogging.Init([]string{"stderr"}, "debug")
-	// or glogging.Init([]string{"/data/foo/main.log"}, "warn")
+	glogging.Install([]string{"stderr"}, "debug", "")
+	// or glogging.Install([]string{"/data/foo/main.log"}, "warn", "")
 
 	glogging.Sugared.Debug("hello")
 	glogging.Sugared.Error("hello")
