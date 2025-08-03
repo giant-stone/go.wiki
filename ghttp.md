@@ -12,7 +12,7 @@ const (
 )
 
 func ExampleNew() {
-	glogging.Init([]string{"stderr"}, "debug")
+	glogging.Install([]string{"stderr"}, "debug", "")
 
 	fullurl := "https://httpbin.org/post"
 	postData := []byte(`{"msg":"hello"}`)
@@ -46,7 +46,7 @@ type Rs struct {
 
 // ExampleHttpRequest_SetPostBody show howto POST in application/x-www-form-urlencoded
 func ExampleHttpRequest_SetPostBody() {
-	glogging.Init([]string{"stderr"}, "debug")
+	glogging.Install([]string{"stderr"}, "debug", "")
 
 	rq := ghttp.New().
 		SetRequestMethod("POST").
@@ -84,7 +84,7 @@ multipart/form-data POST 方式
 ```
 // ExampleHttpRequest_SetPostBody show howto POST in multipart/form-data
 func ExampleHttpRequest_SetPostBody_multipart() {
-	glogging.Init([]string{"stderr"}, "debug")
+	glogging.Install([]string{"stderr"}, "debug", "")
 	// use default implement avoid conflict with ghttp/ghttp_test.go
 	ghttp.UseImpl(nil)
 
@@ -131,7 +131,7 @@ func ExampleHttpRequest_SetPostBody_multipart() {
 
 ```
 func ExampleHttpRequest_DoAndSetPostBody() {
-	glogging.Init([]string{"stderr"}, "debug")
+	glogging.Install([]string{"stderr"}, "debug", "")
 
 	paramsPost := map[string]interface{}{
 		"msg": "hello",
@@ -180,7 +180,7 @@ func ExampleHttpRequest_DoAndSetPostBody() {
 
 ```
 func ExampleReadBody() {
-	glogging.Init([]string{"stderr"}, "error")
+	glogging.Install([]string{"stderr"}, "error", "")
 
 	ctx, cancel := context.WithTimeout(context.Background(), time.Second*5)
 	defer cancel()
@@ -206,8 +206,3 @@ func ExampleReadBody() {
 }
 ```
 
-
-
-## TODO
-
-补充同类库用法和性能对比。
